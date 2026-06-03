@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 
 export default function App() {
 
-  const targetDate = new Date("2026-06-06T18:00:00");
-
-  const [timeLeft, setTimeLeft] = useState({
+const targetDate = new Date("2026-06-06T16:30:00");
+ 
+const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
@@ -115,7 +115,7 @@ export default function App() {
             </p>
 
             <p className="text-xl">
-              🕕 6:00 PM
+              🕕 4:30:00 PM
             </p>
 
           </div>
@@ -196,24 +196,19 @@ export default function App() {
             </h3>
 
             <p className="mt-6 text-[#5f4b51] text-lg md:text-2xl leading-10">
-
-              Calle Benito Juárez, Unidad Antorchista,
-              <br />
-              El Pueblito (Crucero Nacional), Córdoba, Veracruz.
-
+              Av. 41 1, Huilango 3000, 94557 Córdoba, Ver.
+               <br />
+               Salon Las Palmas
             </p>
-
             {/* BOTON */}
 
             <a
-              href="https://www.google.com/maps/place/C.+Benito+Ju%C3%A1rez,+Unidad+Antorchista,+94542+El+Pueblito+(Crucero+Nacional),+Ver./@18.8824271,-96.976419,17z/data=!3m1!4b1!4m6!3m5!1s0x85c4e4db25b62c0b:0xe00b592b2e196e7b!8m2!3d18.8824271!4d-96.9738441!16s%2Fg%2F11c6360gr3?entry=ttu&g_ep=EgoyMDI2MDUyMC4wIKXMDSoASAFQAw%3D%3D"
+              href="https://www.google.com/maps/place/Salon+Las+Palmas/@18.8926019,-96.9649884,3a,75y,234.47h,87.91t/data=!3m7!1e1!3m5!1sKlyj16SXWam0EgI8TG9hVw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.092366472964187%26panoid%3DKlyj16SXWam0EgI8TG9hVw%26yaw%3D234.4684765718889!7i16384!8i8192!4m14!1m7!3m6!1s0x85c4e4e0156c0ff1:0xb976e9e9e950525a!2sSalon+Las+Palmas!8m2!3d18.8925196!4d-96.9650581!16s%2Fg%2F11fzb1wsh5!3m5!1s0x85c4e4e0156c0ff1:0xb976e9e9e950525a!8m2!3d18.8925196!4d-96.9650581!16s%2Fg%2F11fzb1wsh5?entry=ttu&g_ep=EgoyMDI2MDUzMS4wIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-10 inline-block rounded-full bg-gradient-to-r from-[#9b3557] to-[#c85b84] px-10 py-5 text-lg md:text-xl text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_30px_rgba(155,53,87,0.4)]"
             >
-
               🌸 VER UBICACIÓN EN GOOGLE MAPS
-
             </a>
 
           </div>
