@@ -1,223 +1,177 @@
 import { useEffect, useState } from "react";
+import { Cake, Clock3, MapPinHouse } from "lucide-react";
 
 export default function App() {
+  // ⚠️ Ajustado: coincide con la fecha real del evento (1 de Agosto 2026, 6:00 PM)
+  const targetDate = new Date("2026-08-01T18:00:00");
 
-const targetDate = new Date("2026-06-06T16:30:00");
- 
-const [timeLeft, setTimeLeft] = useState({
+  const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
+    done: false,
   });
 
   useEffect(() => {
-
-    const interval = setInterval(() => {
-
+    const tick = () => {
       const now = new Date();
       const difference = targetDate - now;
+
+      if (difference <= 0) {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, done: true });
+        return;
+      }
 
       const days = Math.floor(difference / (1000 * 60 * 60 * 24));
       const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((difference / 1000 / 60) % 60);
       const seconds = Math.floor((difference / 1000) % 60);
 
-      setTimeLeft({
-        days,
-        hours,
-        minutes,
-        seconds,
-      });
+      setTimeLeft({ days, hours, minutes, seconds, done: false });
+    };
 
-    }, 1000);
-
+    tick();
+    const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-
   }, []);
 
   return (
-
-    <div className="min-h-screen bg-gradient-to-br from-[#fdf3f3] via-[#fff7f8] to-[#f8d7df] flex items-center justify-center overflow-hidden p-4 md:p-10 relative">
-
-      {/* FONDO */}
-
-      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,_rgba(255,192,203,0.4),transparent_35%)]"></div>
+    <div className="min-h-screen bg-black flex items-center justify-center overflow-hidden p-4 md:p-10 relative">
+      {/* GLOW DE FONDO */}
+      <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,_rgba(225,29,60,0.35),transparent_70%)] blur-2xl"></div>
+      <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,_rgba(225,29,60,0.25),transparent_70%)] blur-2xl"></div>
+      <div className="absolute inset-0 opacity-[0.04] bg-[repeating-linear-gradient(45deg,_#fff_0px,_#fff_1px,_transparent_1px,_transparent_14px)]"></div>
 
       {/* CONTENEDOR */}
-
-      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-[45px] border border-[#ecd5d9] bg-white/70 shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-xl">
-
-        {/* FLORES */}
-
-        <div className="absolute top-6 left-6 text-[90px] opacity-5 select-none pointer-events-none">
-          🌸
+      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-[28px] border border-[#3a1018] bg-[#0d0607] shadow-[0_30px_80px_rgba(225,29,60,0.15)]">
+        {/* ZIGZAG DECORATIVO */}
+        <div className="absolute top-10 right-6 md:right-10 text-[#e11d3c] opacity-20 text-6xl leading-none select-none pointer-events-none rotate-12">
+          ⚡
+        </div>
+        <div className="absolute bottom-10 left-6 md:left-10 text-[#e11d3c] opacity-20 text-6xl leading-none select-none pointer-events-none -rotate-12">
+          ⚡
         </div>
 
-        <div className="absolute top-6 right-6 text-[90px] opacity-5 select-none pointer-events-none rotate-12">
-          🌸
-        </div>
-
-        <div className="absolute bottom-6 left-6 text-[90px] opacity-5 select-none pointer-events-none -rotate-12">
-          🌸
-        </div>
-
-        <div className="absolute bottom-6 right-6 text-[90px] opacity-5 select-none pointer-events-none">
-          🌸
-        </div>
-
-        {/* CONTENIDO */}
-
-        <div className="px-6 py-12 md:px-20 md:py-16 text-center">
-
-          {/* ENCABEZADO */}
-
-          <p className="uppercase tracking-[10px] text-[#b78b55] text-sm md:text-base font-light">
-
-            ✨ ESTÁS INVITADO ✨
-
+        <div className="px-6 py-14 md:px-16 md:py-20 text-center relative">
+          {/* EYEBROW */}
+          <p className="uppercase tracking-[8px] text-[#e11d3c] text-xs md:text-sm font-bold mb-6">
+            ✦ Estás invitado ✦
           </p>
 
-          {/* TITULO */}
-
-          <h1 className="mt-6 text-5xl md:text-8xl font-black leading-none">
-
-            <span className="bg-gradient-to-b from-[#fff6cc] via-[#d4a437] to-[#fff1a8] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(212,164,55,0.55)]">
-
-              HAPPY
-
+          {/* SELLO DE FECHA (estilo "Day 15 SEP") */}
+          <div className="inline-flex flex-col items-center justify-center w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-[#e11d3c] bg-black -rotate-6 shadow-[0_0_25px_rgba(225,29,60,0.4)] mb-8">
+            <span className="text-[10px] tracking-widest text-[#e11d3c] font-bold uppercase">
+              Sábado
             </span>
-
-            <br />
-
-            <span className="bg-gradient-to-b from-[#fff6cc] via-[#d4a437] to-[#fff1a8] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(212,164,55,0.55)]">
-
-              50 YEARS OLD
-
+            <span className="text-4xl md:text-5xl font-black text-white leading-none mt-1">
+              01
             </span>
+            <span className="text-xs md:text-sm tracking-widest text-[#e11d3c] font-bold uppercase">
+              AGO
+            </span>
+          </div>
 
-          </h1>
+          {/* TITULO ESTILO BANNER "ROTO" */}
+          <div className="relative mx-auto max-w-3xl">
+            <div
+              className="mx-auto bg-gradient-to-r from-[#8b0e1f] via-[#e11d3c] to-[#8b0e1f] py-6 md:py-9 px-4 md:px-10 -rotate-1 shadow-[0_15px_40px_rgba(225,29,60,0.35)]"
+              style={{
+                clipPath:
+                  "polygon(1% 8%, 12% 0%, 30% 4%, 48% 0%, 65% 5%, 82% 0%, 99% 7%, 100% 92%, 88% 100%, 70% 95%, 52% 100%, 34% 96%, 15% 100%, 0% 91%)",
+              }}
+            >
+              <h1 className="text-5xl md:text-8xl font-black uppercase leading-[0.95] text-white tracking-tight drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+                Happy
+                <br />
+                20 años
+              </h1>
+            </div>
+          </div>
 
           {/* NOMBRE */}
-
-          <h2 className="mt-8 text-4xl md:text-7xl italic font-serif text-[#9b3557]">
-
-            Magdalena Garcia
-
+          <h2 className="mt-10 text-4xl md:text-7xl italic font-serif text-transparent bg-clip-text bg-gradient-to-b from-[#ffd166] to-[#c8901f]">
+            ArturFest
           </h2>
 
-          {/* FECHA */}
-
-          <div className="mt-8 space-y-3 text-[#6e4d55]">
-
-            <p className="text-2xl">
-              🎂 6 de Junio de 2026
+          {/* FECHA / HORA */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[#d8b8bd]">
+            <p className="flex items-center gap-2 text-lg md:text-xl font-medium">
+              <Cake className="w-5 h-5 md:w-6 md:h-6 text-[#e11d3c]" />
+              1 de Agosto de 2026
             </p>
-
-            <p className="text-xl">
-              🕕 4:30:00 PM
+            <p className="flex items-center gap-2 text-lg md:text-xl font-medium">
+              <Clock3 className="w-5 h-5 md:w-6 md:h-6 text-[#e11d3c]" />
+              6:00 PM
             </p>
+          </div>
 
+          {/* DIVISOR ZIGZAG */}
+          <div className="mt-12 flex items-center justify-center gap-2 text-[#3a1018] text-2xl select-none">
+            <span>▲</span><span>▼</span><span>▲</span><span>▼</span><span>▲</span><span>▼</span><span>▲</span>
           </div>
 
           {/* CONTADOR */}
-
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-5">
-
-            {[
-              { label: "Días", value: timeLeft.days },
-              { label: "Horas", value: timeLeft.hours },
-              { label: "Minutos", value: timeLeft.minutes },
-              { label: "Segundos", value: timeLeft.seconds },
-            ].map((item, index) => (
-
-              <div
-                key={index}
-                className="rounded-3xl border border-[#ead7db] bg-white/80 p-6 shadow-lg backdrop-blur-md hover:-translate-y-1 transition-all duration-300"
-              >
-
-                <h3 className="text-5xl md:text-6xl font-bold text-[#9b3557]">
-
-                  {item.value}
-
-                </h3>
-
-                <p className="mt-3 uppercase tracking-[4px] text-[#87626b] text-sm">
-
-                  {item.label}
-
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-5">
+            {timeLeft.done ? (
+              <div className="col-span-2 md:col-span-4 rounded-2xl border-2 border-[#e11d3c] bg-black/60 py-8 px-6">
+                <p className="text-3xl md:text-4xl font-black uppercase text-[#e11d3c] tracking-wide">
+                  ¡Es hoy! 🎉
                 </p>
-
               </div>
-
-            ))}
-
+            ) : (
+              [
+                { label: "Días", value: timeLeft.days },
+                { label: "Horas", value: timeLeft.hours },
+                { label: "Minutos", value: timeLeft.minutes },
+                { label: "Segundos", value: timeLeft.seconds },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="relative rounded-2xl border border-[#3a1018] bg-black/60 p-5 md:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:-translate-y-1 hover:border-[#e11d3c] transition-all duration-300"
+                >
+                  <h3 className="text-4xl md:text-6xl font-black text-[#e11d3c] drop-shadow-[0_0_12px_rgba(225,29,60,0.5)]">
+                    {String(item.value).padStart(2, "0")}
+                  </h3>
+                  <p className="mt-2 uppercase tracking-[3px] text-[#8a6a70] text-xs md:text-sm font-semibold">
+                    {item.label}
+                  </p>
+                </div>
+              ))
+            )}
           </div>
 
           {/* MENSAJE */}
-
-          <div className="mt-16 rounded-[35px] border border-[#e8d4d8] bg-white/60 p-8 md:p-14 shadow-inner backdrop-blur-md">
-
-            <div className="mx-auto max-w-3xl text-center text-[#4f3f45] text-xl md:text-2xl leading-[50px] md:leading-[60px] font-serif italic px-2">
-
-              <p>
-                Hoy celebramos la vida de una mujer increíble, llena de amor,
-                fortaleza y alegría; una mujer que ante mil adversidades
-                siempre encuentra la solución. Mi mamá cumple 50 años y queremos
-                compartir este momento tan especial con las personas que han sido
-                parte de su historia.
-              </p>
-
-              <p className="mt-8">
-                Han sido cinco décadas de recuerdos, enseñanzas, sonrisas y
-                momentos inolvidables que merecen festejarse en grande. Será una
-                noche para agradecer, abrazar, bailar y disfrutar juntos de esta
-                etapa tan hermosa de su vida.
-              </p>
-
-              <p className="mt-10 text-center text-[#b1456f] font-semibold text-2xl md:text-3xl not-italic">
-
-                Tu presencia hará aún más especial esta celebración 💖
-
-              </p>
-
-            </div>
-
+          <div className="mt-16 rounded-2xl border border-[#3a1018] bg-black/40 p-8 md:p-12">
+            <p className="mx-auto max-w-2xl text-center text-[#ffd166] font-serif italic text-xl md:text-2xl leading-relaxed">
+              "Los mejores recuerdos nunca empiezan con un
+              <span className="not-italic"> "me fui temprano"</span>."
+            </p>
           </div>
 
           {/* UBICACION */}
-
           <div className="mt-16">
-
-            <h3 className="text-3xl md:text-4xl font-bold text-[#9b3557]">
-
-              📍 DIRECCIÓN DEL EVENTO
-
+            <h3 className="flex items-center justify-center gap-3 text-2xl md:text-3xl font-black uppercase tracking-wide text-white">
+              <MapPinHouse className="w-7 h-7 md:w-8 md:h-8 text-[#e11d3c]" />
+              Dirección del evento
             </h3>
-
-            <p className="mt-6 text-[#5f4b51] text-lg md:text-2xl leading-10">
-              Av. 41 1, Huilango 3000, 94557 Córdoba, Ver.
-               <br />
-               Salon Las Palmas
+            <p className="mt-5 text-[#d8b8bd] text-base md:text-xl leading-8">
+              Alianza Popular, Córdoba Ver.
+              <br />
+              
             </p>
-            {/* BOTON */}
 
             <a
-              href="https://www.google.com/maps/place/Salon+Las+Palmas/@18.8926019,-96.9649884,3a,75y,234.47h,87.91t/data=!3m7!1e1!3m5!1sKlyj16SXWam0EgI8TG9hVw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.092366472964187%26panoid%3DKlyj16SXWam0EgI8TG9hVw%26yaw%3D234.4684765718889!7i16384!8i8192!4m14!1m7!3m6!1s0x85c4e4e0156c0ff1:0xb976e9e9e950525a!2sSalon+Las+Palmas!8m2!3d18.8925196!4d-96.9650581!16s%2Fg%2F11fzb1wsh5!3m5!1s0x85c4e4e0156c0ff1:0xb976e9e9e950525a!8m2!3d18.8925196!4d-96.9650581!16s%2Fg%2F11fzb1wsh5?entry=ttu&g_ep=EgoyMDI2MDUzMS4wIKXMDSoASAFQAw%3D%3D"
+            href="https://maps.app.goo.gl/ntFpZi4zDgDnF9N66"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-block rounded-full bg-gradient-to-r from-[#9b3557] to-[#c85b84] px-10 py-5 text-lg md:text-xl text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_30px_rgba(155,53,87,0.4)]"
+              className="mt-8 inline-block rounded-xl bg-[#e11d3c] px-10 py-5 text-base md:text-lg font-bold uppercase tracking-wide text-white shadow-[0_10px_30px_rgba(225,29,60,0.4)] transition-all duration-300 hover:scale-105 hover:bg-[#c8152f]"
             >
-              🌸 VER UBICACIÓN EN GOOGLE MAPS
+               Ver ubicación en Google Maps
             </a>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   );
 }
